@@ -62,7 +62,7 @@ document.documentElement.classList.replace('no-js', 'js');
         const link = document.createElement(s.url ? 'a' : 'span');
         link.textContent = s.credit;
         if (s.url) { link.href = s.url; link.rel = 'noreferrer'; }
-        credit.replaceChildren('Photo: ', link);
+        credit.replaceChildren((s.credit_label || 'Photo') + ': ', link);
         credit.hidden = false;
       } else {
         credit.replaceChildren();
