@@ -217,7 +217,7 @@ The site follows the visitor's system setting (`prefers-color-scheme: dark`); th
 
 ## Layout
 
-Content sits in a 1440px frame with side padding of 56px, 36px below 1400px, and 18px below 861px. The masthead is 76px tall on wide screens; below 1000px it is two rows (104px): the mark, wordmark and version plate, then the sections with the ASF feather and GitHub. Homepage sections and two-column heads use a 4 : 8 grid with a 48px gap: the title on the left, the text or list on the right. Sections run 56px top and 60px bottom on wide screens, 44 and 48px on phones.
+Content sits in a 1440px frame with side padding of 56px, 36px below 1400px, and 18px below 861px. The masthead is 76px tall on wide screens; below 1000px it is two rows (104px): the mark, wordmark and version plate, then the sections with the ASF oak leaf and GitHub. Homepage sections and two-column heads use a 4 : 8 grid with a 48px gap: the title on the left, the text or list on the right. Sections run 56px top and 60px bottom on wide screens, 44 and 48px on phones.
 
 The homepage runs: the hero on the photograph; From the blog on paper; the component tree on cloth; Why Wicket on paper; Built with Wicket on the tint; the five lessons on paper; Built by the people who use it on the tint; the cloth footer.
 
@@ -275,7 +275,7 @@ Small labels beside a line or a post: Alegreya SC in a 1px bordered bead. **LTS*
 - **Asides:** blockquotes, version notes and end-of-life notes on the pale tint with a 1px orange top rule.
 
 ### Navigation
-- **Masthead:** lies on the photograph. Alegreya Sans 500 at 1.0625rem, ink. Hover shows a `ribbon-deep` underline; the current section (or the section of a page's breadcrumb) carries a 4px orange underline at a deep offset. The ASF feather with "ASF" and the GitHub mark with "GitHub" close the menu, set off from each other by a hairline; below 600px the marks stand alone. On the homepage the menu is centred without the brand; elsewhere the mark and the serif wordmark sit left.
+- **Masthead:** lies on the photograph. Alegreya Sans 500 at 1.0625rem, ink. Hover shows a `ribbon-deep` underline; the current section (or the section of a page's breadcrumb) carries a 4px orange underline at a deep offset. The ASF oak leaf with "ASF" and the GitHub mark with "GitHub" close the menu, set off from each other by a hairline; below 600px the marks stand alone. On the homepage the menu is centred without the brand; elsewhere the mark and the serif wordmark sit left.
 - **Version plate:** beside the wordmark, the supported lines as two beads on one string, "11.0 | LTS 10", each linking to its line page; the line whose page is open is the lit bead. The homepage leaves it out from 1000px up, where the hero's release panel is in the first screen; on phones it stays, centred above the sections.
 - **Rail:** the page's sections hang from the ribbon, which drops from the photograph's edge. Entries are Alegreya Sans in `ink-soft`; hover shows the orange wash; the section in view is a lit bead.
 - **Breadcrumb:** the section above a page's title in small capitals, `ribbon-deep` links.
@@ -321,6 +321,6 @@ Screenshots from the Built with Wicket feed as low sheets on the tint, three at 
 - **Don't** build feature-card grids; reasons are columns of text under an ink rule.
 - **Don't** use hard offset shadows or stacked cards; sheets rest on the ground with the low sheet shadow.
 - **Don't** put kickers or eyebrow labels above headings; small caps head the list or table below them, or name the section a page belongs to.
-- **Don't** use icon fonts or glyph icons; the Wicket mark, the ASF logo and feather, the GitHub mark and the drawn chevrons are the only images in the interface.
+- **Don't** use icon fonts or glyph icons; the Wicket mark, the ASF logo and oak leaf, the GitHub mark and the drawn chevrons are the only images in the interface.
 - **Don't** round corners beyond 3px.
 - **Don't** borrow railway words (board, departures, platform, route) for release facts.

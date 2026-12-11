@@ -26,7 +26,9 @@
 #                photo is dimmed so it doesn't glare beside the dark page; 1 for a photo that
 #                is dark already
 #   credit, url  who took the photo and where it comes from, shown small in the photo's
-#                corner; leave both out for the project's own photos
+#                corner; leave both out for the project's own photos, and url out when there
+#                is no page to link to
+#   credit_label the word before the credit (default "Photo"), "Image" for a generated one
 #
 # Without JavaScript a page shows the season of the month it was built in. To review, add
 # ?season=winter, spring, summer or autumn, or ?occasion=halloween, to the address; builds with
@@ -105,3 +107,22 @@ occasions:
     night: 1
     credit: Ashley Levinson on Unsplash
     url: https://unsplash.com/photos/ApYECGtZa4A
+
+  # The snowman with the Wicket mark as a button, generated with Nano Banana; the figure on the
+  # button was replaced by the exact mark from img/logo-apachewicket-mark.svg, frosted and shaded.
+  - name: snowman
+    label: Snowman
+    from: "12-11"
+    to: "01-06"
+    photo: winter-snowman-1600.jpg
+    srcset:
+      - { file: winter-snowman-900.jpg, width: 900 }
+      - { file: winter-snowman-1600.jpg, width: 1600 }
+      - { file: winter-snowman-2000.jpg, width: 2000 }
+    focus: "50% 40%"
+    focus_narrow: "72% 45%"
+    anchor: right
+    ground: "linear-gradient(180deg, #134066 0%, #133B5F 20%, #031A30 30%, #050B15 40%, #0C2236 47%, #2B557D 53%, #395779 70%, #4A5D7B 80%, #5D6A7D 90%, #586477 100%)"
+    night: 0.8
+    credit_label: Image
+    credit: generated with Nano Banana
