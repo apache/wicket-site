@@ -5,7 +5,7 @@
 Supported release lines:
 
 - Wicket 10 (LTS): latest 10.12.0, Java 17+, Jakarta Servlet 5.0+. Supported until 14.0.0, Jul 2027.
-- Wicket 11 (Current): latest 11.0.0, Java 21+, Jakarta Servlet 6.1+. Supported until 12.0.0, Jan 2027.
+- Wicket 11 (Current): latest 11.1.0, Java 21+, Jakarta Servlet 6.1+. Supported until 12.0.0, Jan 2027.
 - Wicket 12: announced for Jan 2027, not yet released.
 
 Wicket 10 and later use the `jakarta.*` namespace; Wicket 9 and earlier use `javax.*`.
