@@ -866,6 +866,24 @@ nav.mainmenu.is-home .nav-sections {
   background: linear-gradient(180deg, rgba(var(--veil), 0.84) 0, rgba(var(--veil), 0.68) calc(var(--mast-h) - 6px), rgba(var(--veil), 0) calc(var(--mast-h) + 90px)), radial-gradient(ellipse 76% 128% at 0% 62%, rgba(var(--veil), 0.9) 0, rgba(var(--veil), 0.85) 58%, rgba(var(--veil), 0) 100%);
 }
 
+.snow {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  top: calc(-1 * var(--mast-h));
+  bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snow canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 .photo-meta {
   position: absolute;
   right: var(--pad);

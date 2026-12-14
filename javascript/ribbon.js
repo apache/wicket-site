@@ -6,6 +6,7 @@
    (The copy buttons of the Maven snippets and the quick start have their own scripts.) */
 
 document.documentElement.classList.replace('no-js', 'js');
+const RIBBON_SRC = document.currentScript ? document.currentScript.src : '';
 
 /* ---------------------------------------------------------------- 1. seasons
    The data is _data/seasons.yml, rendered into the #seasons block. A dated occasion wins over the
@@ -53,6 +54,7 @@ document.documentElement.classList.replace('no-js', 'js');
       photo.toggleAttribute('data-sized', !!s.size);
       if (s.anchor) photo.dataset.anchor = s.anchor; else delete photo.dataset.anchor;
       if (s.veil) photo.dataset.veil = s.veil; else delete photo.dataset.veil;
+      photo.toggleAttribute('data-snow', !!s.snow);
       const vars = { '--focus-wide': s.focus, '--focus-narrow': s.focus_narrow, '--shift': s.shift, '--size': s.size, '--ground': s.ground, '--night': s.night };
       for (const k in vars) { if (vars[k]) photo.style.setProperty(k, vars[k]); else photo.style.removeProperty(k); }
 
@@ -69,6 +71,13 @@ document.documentElement.classList.replace('no-js', 'js');
         credit.hidden = true;
       }
     });
+    // snow.js comes only with an occasion that snows, and follows data-snow from then on
+    if (s.snow && RIBBON_SRC && !document.querySelector('script[data-snow]')) {
+      const script = document.createElement('script');
+      script.src = RIBBON_SRC.replace('ribbon.js', 'snow.js');
+      script.dataset.snow = '';
+      document.body.appendChild(script);
+    }
   }
 
   apply(byName(asked()) || byDate());

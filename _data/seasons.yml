@@ -29,6 +29,8 @@
 #                corner; leave both out for the project's own photos, and url out when there
 #                is no page to link to
 #   credit_label the word before the credit (default "Photo"), "Image" for a generated one
+#   snow         true: snow falls over the photo for a minute and settles on the edges of the
+#                lockup mark, the buttons and panels in front of it (javascript/snow.js)
 #
 # Without JavaScript a page shows the season of the month it was built in. To review, add
 # ?season=winter, spring, summer or autumn, or ?occasion=halloween, to the address; builds with
@@ -114,6 +116,7 @@ occasions:
     label: Snowman
     from: "12-11"
     to: "01-06"
+    snow: true
     photo: winter-snowman-1600.jpg
     srcset:
       - { file: winter-snowman-900.jpg, width: 900 }
