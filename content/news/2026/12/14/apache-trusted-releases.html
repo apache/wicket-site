@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+    <head>
+        <meta charset="utf-8">
+	
+	
+
+        <title>Releasing Wicket through Apache Trusted Releases | Apache Wicket</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="description" content="Wicket releases now go through Apache Trusted Releases, the ASF's release platform, which checks that what we publish is what the PMC voted on and was built ..." />
+        <meta name="theme-color" content="#F6F8F7" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#0E1C19" media="(prefers-color-scheme: dark)" />
+        <meta name="color-scheme" content="light dark" />
+        <link rel="alternate" type="application/atom+xml" title="Apache Wicket blog" href="/atom.xml" />
+
+        <link rel="icon" href="/img/logo-apachewicket-mark.svg" type="image/svg+xml" />
+        <link rel="alternate icon" href="/favicon.ico" type="image/vnd.microsoft.icon" />
+        <link rel="preload" href="/fonts/alegreya/alegreya-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/alegreya/alegreya-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="stylesheet" href="/css/style.css?v=1797285797" type="text/css" />
+
+		<script src="/javascript/jquery-3.7.1.min.js"></script>
+
+
+    </head>
+    <body class="">
+        <a class="skip-link" href="#main">Skip to content</a>
+        
+<div class="header default">
+    <div class="l-container">
+        
+
+
+
+
+    
+    
+    
+    
+
+    
+    
+    
+    
+
+    
+    
+    
+    
+    
+
+
+
+<nav class="mainmenu" aria-label="Main">
+    <div class="nav-brand">
+        
+<a class="brand" href="/"><img class="brand-mark" src="/img/logo-apachewicket-mark.svg" alt="" width="34" height="34"><span class="brand-name">Apache Wicket<span class="tm" aria-hidden="true">™</span></span></a>
+
+        
+        
+        <span class="nav-plate nav-plate--split">
+            <a class="nav-plate-current" href="/versions/wicket-11.x/" aria-label="11.1: Wicket 11, the newest release line" title="Wicket 11: Maven dependency, downloads and documentation">11.1</a><a class="nav-plate-lts" href="/versions/wicket-10.x/" aria-label="LTS 10: Wicket 10, the long-term support release" title="Wicket 10 LTS: Maven dependency, downloads and documentation">LTS 10</a>
+        </span>
+        
+    </div>
+    <div class="nav-container nav-sections">
+    
+        
+        
+        
+        <a href="/docs/" class="nav-items ">Docs</a>
+    
+        
+        
+        
+        <a href="/versions/" class="nav-items ">Releases</a>
+    
+        
+        
+        
+        <a href="/news/" class="nav-items active" aria-current="true">Blog</a>
+    
+        
+        
+        
+        <a href="/community/" class="nav-items ">Community</a>
+    
+    </div>
+    <div class="nav-container">
+        <a class="nav-asf" href="https://www.apache.org/" title="The Apache Software Foundation" aria-label="ASF, The Apache Software Foundation" target="_blank" rel="noopener noreferrer"><img src="/img/asf_mark.svg" alt="" width="22" height="34"><span class="nav-asf-label">ASF</span></a>
+        <a class="nav-gh" href="https://github.com/apache/wicket" rel="noreferrer noopener noreferrer" title="Apache Wicket on GitHub" target="_blank"><svg class="nav-github" viewbox="0 0 16 16" width="1em" height="1em" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg><span class="nav-github-label">GitHub</span></a>
+    </div>
+</nav>
+
+    </div>
+</div>
+
+
+
+
+<div class="page-sign">
+    <div class="photo" data-season="winter" data-sized style="--focus-wide: 50% 64%; --focus-narrow: 100% 50%; --size: 7;" aria-hidden="true">
+    <img src="/img/seasons/winter-frosted-leaf-1600.jpg" srcset="/img/seasons/winter-frosted-leaf-900.jpg 900w, /img/seasons/winter-frosted-leaf-1600.jpg 1600w, /img/seasons/winter-frosted-leaf-2400.jpg 2400w" sizes="100vw" alt="">
+</div>
+<div class="photo-meta">
+    <p class="photo-credit" hidden></p>
+</div>
+
+    <div class="page-sign-inner">
+        <p class="guide-crumbs"><a href="/news/">Blog</a><span aria-hidden="true"> / </span><a href="/news/2026/">2026</a></p>
+        <h1>Releasing Wicket through Apache Trusted Releases</h1>
+        <p class="post-sign-meta">
+            <time datetime="2026-12-14T21:30:00+00:00">14 December 2026</time>
+            
+            
+        </p>
+    </div>
+</div>
+<main id="main" tabindex="-1">
+    <div class="reading has-rail guide-reading">
+        
+        <nav class="reading-rail" aria-label="On this page"><div id="toc" class="toc">
+<div id="toc-title"><h2>On this page</h2></div>
+<ul>
+<li class="toc--level-1 toc--section-1"><a href="#what-atr-is"><span class="toc-number">1</span> <span class="toc-text">What ATR is</span></a></li>
+<li class="toc--level-1 toc--section-2"><a href="#what-we-changed"><span class="toc-number">2</span> <span class="toc-text">What we changed</span></a></li>
+<li class="toc--level-1 toc--section-3"><a href="#what-it-means-for-our-releases"><span class="toc-number">3</span> <span class="toc-text">What it means for our releases</span></a></li>
+<li class="toc--level-1 toc--section-4">
+<a href="#what-comes-next"><span class="toc-number">4</span> <span class="toc-text">What comes next</span></a><ul>
+<li class="toc--level-2 toc--section-5"><a href="#a-bill-of-materials-with-every-release"><span class="toc-number">4.1</span> <span class="toc-text">A bill of materials with every release</span></a></li>
+<li class="toc--level-2 toc--section-6"><a href="#the-release-managers-machine"><span class="toc-number">4.2</span> <span class="toc-text">The release manager’s machine</span></a></li>
+</ul>
+</li>
+<li class="toc--level-1 toc--section-7"><a href="#dont-take-our-word-for-it"><span class="toc-number">5</span> <span class="toc-text">Don’t take our word for it</span></a></li>
+</ul>
+</div></nav>
+        
+        <div class="reading-main">
+            <article class="page-content guide-content post-content">
+                <p>Starting with <a href="/news/2026/12/14/wicket-10.13.0-released.html">Wicket 10.13.0</a> and
+<a href="/news/2026/12/14/wicket-11.1.0-released.html">11.1.0</a>, released today, our releases go
+through Apache Trusted Releases (ATR), the release platform of the Apache Software Foundation. ATR is about one question: is the Wicket
+you download exactly what the PMC voted on, built from the source in our repository, with
+nothing added along the way? For you as a user nothing changes in how you get Wicket: it is
+on Maven Central and on the download pages as before.</p>
+
+<!--more-->
+
+<h2 id="what-atr-is">What ATR is</h2>
+
+<p>ATR is the main project of <a href="https://tooling.apache.org/" target="_blank" rel="noopener noreferrer">ASF Tooling</a>, started in 2025. A
+release candidate is uploaded to ATR and stays there until the vote has passed; nothing
+reaches the distribution servers before that. While the candidate is in ATR, the platform
+checks it: every signature against the keys registered with the project, every checksum, and
+whether the source archive matches the release commit in git. A source archive that differs
+from our repository is caught before anyone votes on it.</p>
+
+<p>ATR then sends the vote email to the dev list and counts the votes. When the vote passes, it
+moves the release to the ASF’s distribution servers, holds the announcement until the files
+can be downloaded, and adds the release to the foundation’s release catalog.</p>
+
+<blockquote>
+  <p>One goal of ATR is to deter and minimize the risk of a supply chain attack.</p>
+
+  <p>— <a href="https://releases.apache.org/docs/scope" target="_blank" rel="noopener noreferrer">ATR documentation: Scope</a></p>
+</blockquote>
+
+<h2 id="what-we-changed">What we changed</h2>
+
+<p>Our release process already did practically everything ATR does, step for step: build from
+a tag, stage the Maven artifacts in the ASF’s Nexus, sign and checksum the archives, upload
+them for the vote, send the vote email, wait 72 hours, count the votes, move the release to
+the distribution servers and announce it. Moving to ATR meant handing those steps to the
+platform rather than rethinking them.</p>
+
+<p>Our releases were also already reproducible: building a release tag again gives exactly the
+same bytes as the jars on Maven Central. <a href="https://github.com/jvm-repo-rebuild/reproducible-central/blob/master/content/org/apache/wicket/README.md" target="_blank" rel="noopener noreferrer">Reproducible Central</a>,
+part of the <a href="https://reproducible-builds.org/" target="_blank" rel="noopener noreferrer">Reproducible Builds</a> project, rebuilds Java
+releases independently, and has confirmed this for every Wicket release from 10.1.0 to
+11.0.0, all 75 artifacts of each.</p>
+
+<p>The release scripts in the Wicket repository now talk to ATR directly: they build the
+release, stage it in Nexus and git, upload the archives, and record the release commit and
+the staging repository with ATR. Along the way:</p>
+
+<ul>
+  <li>Release candidates are tagged in the Wicket repository itself, as
+<code class="language-plaintext highlighter-rouge">rc/wicket-&lt;version&gt;-rcN</code>, instead of in the release manager’s own fork, so everyone can
+see exactly which commit is being voted on.</li>
+  <li>The vote email links the candidate’s own staging repository in Nexus, instead of the
+shared staging group of the whole foundation.</li>
+  <li>The vote and announcement emails come from templates in the repository, with the settings
+of each release line.</li>
+  <li>Wicket’s project page in ATR describes the <a href="https://github.com/apache/wicket/blob/master/SECURITY.md" target="_blank" rel="noopener noreferrer">security model</a>
+of the framework and the standards it builds on.</li>
+</ul>
+
+<p>Wicket 10.13.0 and 11.1.0 were the first releases to go through
+<a href="https://releases.apache.org/" target="_blank" rel="noopener noreferrer">ATR</a>; their votes were on the <a href="/community/#dev">dev list</a> as
+always.</p>
+
+<h2 id="what-it-means-for-our-releases">What it means for our releases</h2>
+
+<p>With the <a href="/news/2026/09/11/release-cadence.html">new release cadence</a> we release a new major
+version every three months, and the LTS line in between, often two or three releases at once.
+That only works if a release is routine. ATR gives us one process for every release line,
+with the checks done by the platform before the vote instead of by each voter by hand, and
+the same process as every other Apache project that uses it.</p>
+
+<blockquote>
+  <p>Rather than imposing one workflow across projects, it standardizes the underbelly and stays
+flexible on the surface.</p>
+
+  <p>— <a href="https://news.apache.org/foundation/entry/from-friction-to-flow-how-asf-tooling-is-lowering-barriers-for-maintainers" target="_blank" rel="noopener noreferrer">From Friction to Flow: How ASF Tooling Is Lowering Barriers for Maintainers</a>, The ASF, August 2026</p>
+</blockquote>
+
+<p>That takes most of the effort and the ceremony out of a release, and leaves the part that
+matters: the PMC deciding, in public, what we publish.</p>
+
+<h2 id="what-comes-next">What comes next</h2>
+
+<p>Our adoption of ATR is not done yet. We strive for full adoption of the platform, to provide
+the most trustworthy releases we can build. Therefore we will start shipping SBOMs next, and
+build our releases in CI.</p>
+
+<h3 id="a-bill-of-materials-with-every-release">A bill of materials with every release</h3>
+
+<p>The next releases will come with a software bill of materials (SBOM) in the CycloneDX format:
+a machine-readable list of everything a release contains and depends on. Every module on
+Maven Central gets its own SBOM next to its jar, with the classifier <code class="language-plaintext highlighter-rouge">cyclonedx</code>, and the
+binary distribution gets one for the whole release, signed and checksummed like the archives.
+ATR checks the SBOM before the vote, against the minimum fields the US NTIA set for an SBOM.
+If your organisation tracks its dependencies with SBOMs, you can feed Wicket’s straight into
+your tooling instead of reconstructing them.</p>
+
+<h3 id="the-release-managers-machine">The release manager’s machine</h3>
+
+<p>One link in the chain is still the same as before. A release is built and signed on the
+computer of the release manager, and everything after it, the vote, the distribution servers,
+Maven Central, trusts what came off that one machine. A compromised workstation, a tampered
+library in a local Maven repository or a stolen signing key could put something into a
+release that was never in our repository, and the signature would make it look legitimate.
+ATR’s checks catch a source archive that doesn’t match git, but the binaries are still made
+on that one machine.</p>
+
+<p>ATR already offers the way out. The release is built and signed in a GitHub Actions workflow
+of the project, with a signing key that ASF Infrastructure holds and the project never sees,
+and uploaded to ATR without any stored credentials. The release manager then builds the same
+release independently on their own machine and compares the two. Their computer goes from
+being the place where a release is made to one of the places where it is checked.</p>
+
+<blockquote>
+  <p>ATR is the staging area in this model, and the vote is where the comparison happens.</p>
+
+  <p>— <a href="https://releases.apache.org/docs/github-actions-uploads" target="_blank" rel="noopener noreferrer">ATR documentation: Uploads from GitHub Actions</a></p>
+</blockquote>
+
+<p>That only works if two builds of the same commit produce identical files, bit for bit. Ours
+do, as Reproducible Central shows for every release it has rebuilt. What is ahead of us is the workflow
+itself, and the approval of the ASF Security team that a project needs before it can
+publish from CI.</p>
+
+<h2 id="dont-take-our-word-for-it">Don’t take our word for it</h2>
+
+<p>A trusted release is one you can check yourself. Every vote happens in public on the
+<a href="/community/#dev">dev list</a>, and anyone can verify a release candidate and vote on it: only
+the votes of the PMC are binding, but every check helps. Rebuild 10.13.0 or 11.1.0 from its
+tag, compare it with Maven Central, and tell us what you find; the next candidates are on the
+<a href="/news/2026/12/14/release-calendar-2027.html">release calendar</a>. And once the
+SBOMs arrive, let us know whether they give your tooling what it needs.</p>
+
+            </article>
+            <footer class="post-foot">
+                <nav class="post-pager" aria-label="Other posts">
+                    
+                    
+                    
+                    <a class="post-pager-older" href="/news/2026/12/14/wicket-11.1.0-released.html"><span>Older</span>Apache Wicket 11.1.0 released</a>
+                    
+                </nav>
+                <p class="post-follow">Follow the project on the <a href="/news/">blog</a>, in the <a href="/atom.xml">Atom feed</a> or on the <a href="/community/#announce">announce list</a>.</p>
+            </footer>
+        </div>
+    </div>
+</main>
+
+        <footer class="footer">
+            
+<div class="l-container footer-columns">
+    <nav class="footer-sitemap" aria-label="Site">
+        <h2>Apache Wicket</h2>
+        <ul>
+            <li><a href="/versions/">Releases</a></li>
+            <li><a href="/start/quickstart.html">Quick start</a></li>
+            <li><a href="/docs/">Documentation</a></li>
+            <li><a href="/learn/">Learn Wicket</a></li>
+        </ul>
+        <ul>
+            <li><a href="/news/">Blog</a></li>
+            <li><a href="/community/">Community and support</a></li>
+            <li><a href="/community/#security">Report a vulnerability</a></li>
+            <li><a href="/contribute/">Contribute</a></li>
+        </ul>
+    </nav>
+    <nav class="footer-sitemap footer-asf-links" aria-label="The Apache Software Foundation">
+        <h2>The ASF</h2>
+        <ul>
+            <li><a href="/apache/">Wicket at the ASF</a></li>
+            <li><a href="https://www.apache.org" target="_blank" rel="noopener noreferrer">Apache</a></li>
+            <li><a href="https://www.apache.org/licenses/" target="_blank" rel="noopener noreferrer">License</a></li>
+            <li><a href="https://events.apache.org/x/current-event" target="_blank" rel="noopener noreferrer">Events</a></li>
+        </ul>
+        <ul>
+            <li><a href="https://www.apache.org/foundation/sponsorship" target="_blank" rel="noopener noreferrer">Sponsorships</a></li>
+            <li><a href="https://www.apache.org/foundation/thanks" target="_blank" rel="noopener noreferrer">Thanks</a></li>
+            <li><a href="https://www.apache.org/security" target="_blank" rel="noopener noreferrer">Security</a></li>
+            <li><a href="https://privacy.apache.org/policies/privacy-policy-public.html" target="_blank" rel="noopener noreferrer">Privacy</a></li>
+        </ul>
+    </nav>
+</div>
+<div class="l-container footer-legal">
+    <a class="footer-asf" href="https://www.apache.org/" target="_blank" rel="noopener noreferrer"><img src="/img/asf_logo.svg" alt="The Apache Software Foundation" width="160" height="84"></a>
+    <p>Copyright © 2026 — The Apache Software Foundation. Apache Wicket, Wicket, Apache, the Apache logo, and the Apache Wicket project logo are trademarks of The Apache Software Foundation. All other marks mentioned may be trademarks or registered trademarks of their respective owners.</p>
+</div>
+
+        </footer>
+        
+        <script type="application/json" id="seasons" data-base="/img/seasons/">{"seasons":[{"name":"winter","label":"Winter","months":[12,1,2],"photo":"winter-frosted-leaf-1600.jpg","srcset":[{"file":"winter-frosted-leaf-900.jpg","width":900},{"file":"winter-frosted-leaf-1600.jpg","width":1600},{"file":"winter-frosted-leaf-2400.jpg","width":2400}],"focus":"50% 64%","focus_narrow":"100% 50%"},{"name":"spring","label":"Spring","months":[3,4,5],"photo":"spring-meadow.jpg","focus":"50% 26%","focus_narrow":"56% 50%","soft":true},{"name":"summer","label":"Summer","months":[6,7,8],"photo":"summer-reeds-1600.jpg","srcset":[{"file":"summer-reeds-900.jpg","width":900},{"file":"summer-reeds-1600.jpg","width":1600},{"file":"summer-reeds-2400.jpg","width":2400}],"focus":"50% 55%","focus_narrow":"62% 60%","night":0.82,"credit":"D R on Unsplash","url":"https://unsplash.com/photos/u7ldh_tgH3s"},{"name":"autumn","label":"Autumn","months":[9,10,11],"photo":"autumn-ink-cap-1600.jpg","srcset":[{"file":"autumn-ink-cap-900.jpg","width":900},{"file":"autumn-ink-cap-1600.jpg","width":1600},{"file":"autumn-ink-cap-2400.jpg","width":2400}],"focus":"50% 40%","focus_narrow":"100% 30%","anchor":"right","shift":"2%","ground":"linear-gradient(180deg, #2B2C2E 0%, #333536 20%, #3D403F 32%, #34373B 50%, #4A5246 62%, #6E7160 75%, #6F7350 90%, #4B454A 100%)","veil":"strong","night":1,"credit":"Veronika Biro on Unsplash","url":"https://unsplash.com/photos/CCAoWVqolxM"}],"occasions":[{"name":"halloween","label":"Halloween","from":"10-24","to":"11-01","photo":"halloween-pumpkin-1600.jpg","srcset":[{"file":"halloween-pumpkin-900.jpg","width":900},{"file":"halloween-pumpkin-1600.jpg","width":1600},{"file":"halloween-pumpkin-2400.jpg","width":2400}],"focus":"50% 0%","focus_narrow":"50% 0%","anchor":"right","shift":"8%","size":"80%","ground":"linear-gradient(180deg, #150C02 0%, #1A0F03 40%, #21170A 80%, #17120A 100%)","veil":"strong","night":1,"credit":"Ashley Levinson on Unsplash","url":"https://unsplash.com/photos/ApYECGtZa4A"},{"name":"snowman","label":"Snowman","from":"12-11","to":"01-06","snow":true,"photo":"winter-snowman-1600.jpg","srcset":[{"file":"winter-snowman-900.jpg","width":900},{"file":"winter-snowman-1600.jpg","width":1600},{"file":"winter-snowman-2000.jpg","width":2000}],"focus":"50% 40%","focus_narrow":"72% 45%","anchor":"right","ground":"linear-gradient(180deg, #134066 0%, #133B5F 20%, #031A30 30%, #050B15 40%, #0C2236 47%, #2B557D 53%, #395779 70%, #4A5D7B 80%, #5D6A7D 90%, #586477 100%)","night":0.8,"credit_label":"Image","credit":"generated with Nano Banana"}]}</script>
+        <script src="/javascript/ribbon.js?v=1797285797" defer></script>
+    </body>
+</html>
