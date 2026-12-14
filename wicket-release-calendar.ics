@@ -1,0 +1,139 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Apache Wicket//Release calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Wicket Release Calendar
+REFRESH-INTERVAL;VALUE=DURATION:P1W
+X-PUBLISHED-TTL:P1W
+BEGIN:VEVENT
+UID:wicket-cutoff-2027-01-08@wicket.apache.org
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Wicket release day: 10.14.0\, 11.2.0 (last 11.x)\, 12.0.0
+DESCRIPTION:Cut-off and staging of 10.14.0\, 11.2.0 (last 11.x)\, 12.0.0. 
+ 72-hour vote ends Monday 11 Jan\; release Monday/Tuesday.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wicket-cutoff-2027-02-05@wicket.apache.org
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Wicket release day: 10.15.0\, 12.1.0
+DESCRIPTION:Cut-off and staging of 10.15.0\, 12.1.0. 72-hour vote ends Mon
+ day 08 Feb\; release Monday/Tuesday.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wicket-cutoff-2027-03-05@wicket.apache.org
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:Wicket release day: 10.16.0\, 12.2.0
+DESCRIPTION:Cut-off and staging of 10.16.0\, 12.2.0. 72-hour vote ends Mon
+ day 08 Mar\; release Monday/Tuesday.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wicket-cutoff-2027-04-09@wicket.apache.org
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270409
+DTEND;VALUE=DATE:20270410
+SUMMARY:Wicket release day: 10.17.0\, 12.3.0 (last 12.x)\, 13.0.0
+DESCRIPTION:Cut-off and staging of 10.17.0\, 12.3.0 (last 12.x)\, 13.0.0. 
+ 72-hour vote ends Monday 12 Apr\; release Monday/Tuesday.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wicket-cutoff-2027-05-07@wicket.apache.org
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:Wicket release day: 10.18.0\, 13.1.0
+DESCRIPTION:Cut-off and staging of 10.18.0\, 13.1.0. 72-hour vote ends Mon
+ day 10 May\; release Monday/Tuesday.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wicket-cutoff-2027-06-04@wicket.apache.org
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270605
+SUMMARY:Wicket release day: 10.19.0\, 13.2.0
+DESCRIPTION:Cut-off and staging of 10.19.0\, 13.2.0. 72-hour vote ends Mon
+ day 07 Jun\; release Monday/Tuesday.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wicket-cutoff-2027-07-09@wicket.apache.org
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270710
+SUMMARY:Wicket release day: 10.20.0\, 13.3.0 (last 13.x)\, 14.0.0 (LTS)
+DESCRIPTION:Cut-off and staging of 10.20.0\, 13.3.0 (last 13.x)\, 14.0.0 (
+ LTS). 72-hour vote ends Monday 12 Jul\; release Monday/Tuesday.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wicket-cutoff-2027-08-06@wicket.apache.org
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270806
+DTEND;VALUE=DATE:20270807
+SUMMARY:Wicket release day: 10.21.0\, 14.1.0
+DESCRIPTION:Cut-off and staging of 10.21.0\, 14.1.0. 72-hour vote ends Mon
+ day 09 Aug\; release Monday/Tuesday.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wicket-cutoff-2027-09-03@wicket.apache.org
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20270903
+DTEND;VALUE=DATE:20270904
+SUMMARY:Wicket release day: 10.22.0\, 14.2.0
+DESCRIPTION:Cut-off and staging of 10.22.0\, 14.2.0. 72-hour vote ends Mon
+ day 06 Sep\; release Monday/Tuesday.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wicket-cutoff-2027-10-08@wicket.apache.org
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20271008
+DTEND;VALUE=DATE:20271009
+SUMMARY:Wicket release day: 10.23.0 (last 10.x)\, 14.3.0\, 15.0.0
+DESCRIPTION:Cut-off and staging of 10.23.0 (last 10.x)\, 14.3.0\, 15.0.0. 
+ 72-hour vote ends Monday 11 Oct\; release Monday/Tuesday.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wicket-cutoff-2027-11-05@wicket.apache.org
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20271105
+DTEND;VALUE=DATE:20271106
+SUMMARY:Wicket release day: 14.4.0\, 15.1.0
+DESCRIPTION:Cut-off and staging of 14.4.0\, 15.1.0. 72-hour vote ends Mond
+ ay 08 Nov\; release Monday/Tuesday.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wicket-cutoff-2027-12-03@wicket.apache.org
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271204
+SUMMARY:Wicket release day: 14.5.0\, 15.2.0
+DESCRIPTION:Cut-off and staging of 14.5.0\, 15.2.0. 72-hour vote ends Mond
+ ay 06 Dec\; release Monday/Tuesday.
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:wicket-cutoff-2028-01-07@wicket.apache.org
+DTSTAMP:20261213T000000Z
+DTSTART;VALUE=DATE:20280107
+DTEND;VALUE=DATE:20280108
+SUMMARY:Wicket release day: 14.6.0\, 15.3.0 (last 15.x)\, 16.0.0
+DESCRIPTION:Cut-off and staging of 14.6.0\, 15.3.0 (last 15.x)\, 16.0.0. 7
+ 2-hour vote ends Monday 10 Jan\; release Monday/Tuesday.
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
