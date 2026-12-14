@@ -1,4 +1,134 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://wicket.apache.org/feed.xml" rel="self" type="application/atom+xml" /><link href="https://wicket.apache.org/" rel="alternate" type="text/html" /><updated>2026-12-14T21:45:33+00:00</updated><id>https://wicket.apache.org/feed.xml</id><title type="html">Apache Wicket</title><subtitle>Apache Wicket is a component-oriented Java web framework for complex, dynamic pages in plain Java and plain HTML, without a JavaScript build chain.</subtitle><entry><title type="html">Apache Wicket 11.1.0 released</title><link href="https://wicket.apache.org/news/2026/12/14/wicket-11.1.0-released.html" rel="alternate" type="text/html" title="Apache Wicket 11.1.0 released" /><published>2026-12-14T20:00:00+00:00</published><updated>2026-12-14T20:00:00+00:00</updated><id>https://wicket.apache.org/news/2026/12/14/wicket-11.1.0-released</id><content type="html" xml:base="https://wicket.apache.org/news/2026/12/14/wicket-11.1.0-released.html"><![CDATA[<p>The Apache Wicket PMC is proud to announce Apache Wicket 11.1.0!</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://wicket.apache.org/feed.xml" rel="self" type="application/atom+xml" /><link href="https://wicket.apache.org/" rel="alternate" type="text/html" /><updated>2026-12-14T22:03:17+00:00</updated><id>https://wicket.apache.org/feed.xml</id><title type="html">Apache Wicket</title><subtitle>Apache Wicket is a component-oriented Java web framework for complex, dynamic pages in plain Java and plain HTML, without a JavaScript build chain.</subtitle><entry><title type="html">Releasing Wicket through Apache Trusted Releases</title><link href="https://wicket.apache.org/news/2026/12/14/apache-trusted-releases.html" rel="alternate" type="text/html" title="Releasing Wicket through Apache Trusted Releases" /><published>2026-12-14T21:30:00+00:00</published><updated>2026-12-14T21:30:00+00:00</updated><id>https://wicket.apache.org/news/2026/12/14/apache-trusted-releases</id><content type="html" xml:base="https://wicket.apache.org/news/2026/12/14/apache-trusted-releases.html"><![CDATA[<p>Starting with <a href="/news/2026/12/14/wicket-10.13.0-released.html">Wicket 10.13.0</a> and
+<a href="/news/2026/12/14/wicket-11.1.0-released.html">11.1.0</a>, released today, our releases go
+through Apache Trusted Releases (ATR), the release platform of the Apache Software Foundation. ATR is about one question: is the Wicket
+you download exactly what the PMC voted on, built from the source in our repository, with
+nothing added along the way? For you as a user nothing changes in how you get Wicket: it is
+on Maven Central and on the download pages as before.</p>
+
+<!--more-->
+
+<h2 id="what-atr-is">What ATR is</h2>
+
+<p>ATR is the main project of <a href="https://tooling.apache.org/">ASF Tooling</a>, started in 2025. A
+release candidate is uploaded to ATR and stays there until the vote has passed; nothing
+reaches the distribution servers before that. While the candidate is in ATR, the platform
+checks it: every signature against the keys registered with the project, every checksum, and
+whether the source archive matches the release commit in git. A source archive that differs
+from our repository is caught before anyone votes on it.</p>
+
+<p>ATR then sends the vote email to the dev list and counts the votes. When the vote passes, it
+moves the release to the ASF’s distribution servers, holds the announcement until the files
+can be downloaded, and adds the release to the foundation’s release catalog.</p>
+
+<blockquote>
+  <p>One goal of ATR is to deter and minimize the risk of a supply chain attack.</p>
+
+  <p>— <a href="https://releases.apache.org/docs/scope">ATR documentation: Scope</a></p>
+</blockquote>
+
+<h2 id="what-we-changed">What we changed</h2>
+
+<p>Our release process already did practically everything ATR does, step for step: build from
+a tag, stage the Maven artifacts in the ASF’s Nexus, sign and checksum the archives, upload
+them for the vote, send the vote email, wait 72 hours, count the votes, move the release to
+the distribution servers and announce it. Moving to ATR meant handing those steps to the
+platform rather than rethinking them.</p>
+
+<p>Our releases were also already reproducible: building a release tag again gives exactly the
+same bytes as the jars on Maven Central. <a href="https://github.com/jvm-repo-rebuild/reproducible-central/blob/master/content/org/apache/wicket/README.md">Reproducible Central</a>,
+part of the <a href="https://reproducible-builds.org/">Reproducible Builds</a> project, rebuilds Java
+releases independently, and has confirmed this for every Wicket release from 10.1.0 to
+11.0.0, all 75 artifacts of each.</p>
+
+<p>The release scripts in the Wicket repository now talk to ATR directly: they build the
+release, stage it in Nexus and git, upload the archives, and record the release commit and
+the staging repository with ATR. Along the way:</p>
+
+<ul>
+  <li>Release candidates are tagged in the Wicket repository itself, as
+<code class="language-plaintext highlighter-rouge">rc/wicket-&lt;version&gt;-rcN</code>, instead of in the release manager’s own fork, so everyone can
+see exactly which commit is being voted on.</li>
+  <li>The vote email links the candidate’s own staging repository in Nexus, instead of the
+shared staging group of the whole foundation.</li>
+  <li>The vote and announcement emails come from templates in the repository, with the settings
+of each release line.</li>
+  <li>Wicket’s project page in ATR describes the <a href="https://github.com/apache/wicket/blob/master/SECURITY.md">security model</a>
+of the framework and the standards it builds on.</li>
+</ul>
+
+<p>Wicket 10.13.0 and 11.1.0 were the first releases to go through
+<a href="https://releases.apache.org/">ATR</a>; their votes were on the <a href="/community/#dev">dev list</a> as
+always.</p>
+
+<h2 id="what-it-means-for-our-releases">What it means for our releases</h2>
+
+<p>With the <a href="/news/2026/09/11/release-cadence.html">new release cadence</a> we release a new major
+version every three months, and the LTS line in between, often two or three releases at once.
+That only works if a release is routine. ATR gives us one process for every release line,
+with the checks done by the platform before the vote instead of by each voter by hand, and
+the same process as every other Apache project that uses it.</p>
+
+<blockquote>
+  <p>Rather than imposing one workflow across projects, it standardizes the underbelly and stays
+flexible on the surface.</p>
+
+  <p>— <a href="https://news.apache.org/foundation/entry/from-friction-to-flow-how-asf-tooling-is-lowering-barriers-for-maintainers">From Friction to Flow: How ASF Tooling Is Lowering Barriers for Maintainers</a>, The ASF, August 2026</p>
+</blockquote>
+
+<p>That takes most of the effort and the ceremony out of a release, and leaves the part that
+matters: the PMC deciding, in public, what we publish.</p>
+
+<h2 id="what-comes-next">What comes next</h2>
+
+<p>Our adoption of ATR is not done yet. We strive for full adoption of the platform, to provide
+the most trustworthy releases we can build. Therefore we will start shipping SBOMs next, and
+build our releases in CI.</p>
+
+<h3 id="a-bill-of-materials-with-every-release">A bill of materials with every release</h3>
+
+<p>The next releases will come with a software bill of materials (SBOM) in the CycloneDX format:
+a machine-readable list of everything a release contains and depends on. Every module on
+Maven Central gets its own SBOM next to its jar, with the classifier <code class="language-plaintext highlighter-rouge">cyclonedx</code>, and the
+binary distribution gets one for the whole release, signed and checksummed like the archives.
+ATR checks the SBOM before the vote, against the minimum fields the US NTIA set for an SBOM.
+If your organisation tracks its dependencies with SBOMs, you can feed Wicket’s straight into
+your tooling instead of reconstructing them.</p>
+
+<h3 id="the-release-managers-machine">The release manager’s machine</h3>
+
+<p>One link in the chain is still the same as before. A release is built and signed on the
+computer of the release manager, and everything after it, the vote, the distribution servers,
+Maven Central, trusts what came off that one machine. A compromised workstation, a tampered
+library in a local Maven repository or a stolen signing key could put something into a
+release that was never in our repository, and the signature would make it look legitimate.
+ATR’s checks catch a source archive that doesn’t match git, but the binaries are still made
+on that one machine.</p>
+
+<p>ATR already offers the way out. The release is built and signed in a GitHub Actions workflow
+of the project, with a signing key that ASF Infrastructure holds and the project never sees,
+and uploaded to ATR without any stored credentials. The release manager then builds the same
+release independently on their own machine and compares the two. Their computer goes from
+being the place where a release is made to one of the places where it is checked.</p>
+
+<blockquote>
+  <p>ATR is the staging area in this model, and the vote is where the comparison happens.</p>
+
+  <p>— <a href="https://releases.apache.org/docs/github-actions-uploads">ATR documentation: Uploads from GitHub Actions</a></p>
+</blockquote>
+
+<p>That only works if two builds of the same commit produce identical files, bit for bit. Ours
+do, as Reproducible Central shows for every release it has rebuilt. What is ahead of us is the workflow
+itself, and the approval of the ASF Security team that a project needs before it can
+publish from CI.</p>
+
+<h2 id="dont-take-our-word-for-it">Don’t take our word for it</h2>
+
+<p>A trusted release is one you can check yourself. Every vote happens in public on the
+<a href="/community/#dev">dev list</a>, and anyone can verify a release candidate and vote on it: only
+the votes of the PMC are binding, but every check helps. Rebuild 10.13.0 or 11.1.0 from its
+tag, compare it with Maven Central, and tell us what you find; the next candidates are on the
+<a href="/news/2026/12/14/release-calendar-2027.html">release calendar</a>. And once the
+SBOMs arrive, let us know whether they give your tooling what it needs.</p>]]></content><author><name></name></author><category term="2026" /><summary type="html"><![CDATA[Wicket releases now go through Apache Trusted Releases, the ASF's release platform, which checks that what we publish is what the PMC voted on and was built from our repository. It also gives us one release process for every line, and soon an SBOM with each release.]]></summary></entry><entry><title type="html">Apache Wicket 11.1.0 released</title><link href="https://wicket.apache.org/news/2026/12/14/wicket-11.1.0-released.html" rel="alternate" type="text/html" title="Apache Wicket 11.1.0 released" /><published>2026-12-14T20:00:00+00:00</published><updated>2026-12-14T20:00:00+00:00</updated><id>https://wicket.apache.org/news/2026/12/14/wicket-11.1.0-released</id><content type="html" xml:base="https://wicket.apache.org/news/2026/12/14/wicket-11.1.0-released.html"><![CDATA[<p>The Apache Wicket PMC is proud to announce Apache Wicket 11.1.0!</p>
 
 <p>Apache Wicket is an open source Java component oriented web application framework that
 powers thousands of web applications and web sites for governments, stores, universities,
@@ -1128,79 +1258,4 @@ changes we do need to break the API, but it is something we will only do if it i
 needed. Where possible we will keep the old API as a deprecated alternative for some time
 to ease migration. API changes are documented in our migration guide.</p>
 
-<p>— The Apache Wicket PMC</p>]]></content><author><name></name></author><category term="2026" /><summary type="html"><![CDATA[Starting with Apache Wicket 11.0, due in the first week of October 2026, Wicket moves to time-based releases: a new major release every three months, and an LTS release once a year. We will do one more release of the 8.x and 9.x branches and then stop supporting those versions entirely, and with them the javax.servlet API. Wicket 10 is our current LTS and remains supported until the release of Wicket 14, expected in the first week of July 2027. Nothing changes before 11.0 is out. Until then, 10.x, 9.x and 8.x are supported as they are today.]]></summary></entry><entry><title type="html">A security policy for Apache Wicket</title><link href="https://wicket.apache.org/news/2026/09/08/security-policy.html" rel="alternate" type="text/html" title="A security policy for Apache Wicket" /><published>2026-09-08T00:00:00+00:00</published><updated>2026-09-08T00:00:00+00:00</updated><id>https://wicket.apache.org/news/2026/09/08/security-policy</id><content type="html" xml:base="https://wicket.apache.org/news/2026/09/08/security-policy.html"><![CDATA[<p>Apache Wicket now has a security policy. The <a href="https://github.com/apache/wicket/blob/master/SECURITY.md">SECURITY.md</a>
-in the Wicket repository describes how to report a vulnerability, what we do and do not
-assess, and the security model the framework works from: which inputs Wicket treats as
-trusted, and which boundaries it promises to enforce. It is on <code class="language-plaintext highlighter-rouge">master</code> and on the
-<code class="language-plaintext highlighter-rouge">wicket-10.x</code>, <code class="language-plaintext highlighter-rouge">wicket-9.x</code> and <code class="language-plaintext highlighter-rouge">wicket-8.x</code> branches, so it applies to every line we
-support.</p>
-
-<!--more-->
-
-<h2 id="why-now">Why now</h2>
-
-<p>Over the past months the number of security reports has grown sharply, many of them
-produced with tooling or language models. Some point at real problems. Others point at code
-that does not exist, at versions we no longer support, or at behaviour that depends on a
-deployment trusting something it should not. Each one costs the same to triage. Writing
-down what the framework claims, and what it leaves to the application and the operator,
-lets reporters check their finding before they send it, and lets us answer consistently.</p>
-
-<h2 id="how-to-report">How to report</h2>
-
-<p>Report a suspected vulnerability privately to <strong>security@apache.org</strong>, the ASF security
-team, who forward it to the Wicket PMC. Never use GitHub issues, pull requests, discussions
-or the public mailing lists: they disclose the problem before a fix is available.</p>
-
-<p>A useful report names the affected versions and module, the class and method, how an
-attacker reaches that code and what the attacker controls, the impact, and ideally a failing
-test. We assess a report against the current tip of a supported branch, so verify it there
-first and say which commit you tested. How you found it does not matter to us, by hand, with
-tooling or with a model; whether the code you describe exists does.</p>
-
-<h2 id="what-is-out-of-scope">What is out of scope</h2>
-
-<p>Three kinds of code inside the supported lines are not handled as vulnerabilities:</p>
-
-<ul>
-  <li><strong>Deprecated code</strong> that an application has to use deliberately. The remedy is to stop
-using it, and the javadoc says what to do instead.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">OriginResourceIsolationPolicy</code></strong>, the fallback that compares <code class="language-plaintext highlighter-rouge">Origin</code> and <code class="language-plaintext highlighter-rouge">Referer</code>
-headers. <code class="language-plaintext highlighter-rouge">FetchMetadataResourceIsolationPolicy</code> is the supported cross-origin defence.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">wicket-examples</code></strong>, which is teaching material and deliberately not production code.
-We still want to hear about problems in it, and fix them in the open.</li>
-</ul>
-
-<h2 id="what-wicket-trusts-and-what-that-means-for-your-application">What Wicket trusts, and what that means for your application</h2>
-
-<p>The security model is worth reading if you run Wicket in production. A few points in it ask
-something of the deployment:</p>
-
-<ul>
-  <li><strong>The host comes from the container.</strong> Wicket builds absolute URLs and redirects from the
-scheme, host and port the servlet container reports, and does not check the <code class="language-plaintext highlighter-rouge">Host</code>
-header itself. Configure the container or proxy to reject unexpected <code class="language-plaintext highlighter-rouge">Host</code> values.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">X-Forwarded-*</code> headers are ignored</strong> unless you enable <code class="language-plaintext highlighter-rouge">XForwardedRequestWrapperFactory</code>,
-and should only be enabled behind a proxy that sets them.</li>
-  <li><strong>Run production in <code class="language-plaintext highlighter-rouge">DEPLOYMENT</code> mode</strong> and do not deploy <code class="language-plaintext highlighter-rouge">wicket-devutils</code>.</li>
-  <li><strong>The page store and the session store are trusted storage.</strong> An encrypted page store
-is tamper-evident; anything else that holds serialized Wicket data must not be writable by
-untrusted parties.</li>
-  <li><strong>Model data is escaped by default; markup files and message bundles are trusted.</strong>
-Turning off <code class="language-plaintext highlighter-rouge">escapeModelStrings</code> makes the content your responsibility, and so does
-placing a value in a JavaScript context.</li>
-  <li><strong>Cross-origin listener calls are only refused when you register
-<code class="language-plaintext highlighter-rouge">ResourceIsolationRequestCycleListener</code>.</strong> Wicket does not do this by default.</li>
-  <li><strong><code class="language-plaintext highlighter-rouge">CryptoMapper</code> is not authorization.</strong> Encrypted URLs make URLs harder to forge; who
-may see a page is decided by your <code class="language-plaintext highlighter-rouge">IAuthorizationStrategy</code>.</li>
-</ul>
-
-<h2 id="tell-us-when-the-model-is-wrong">Tell us when the model is wrong</h2>
-
-<p>The security model describes what Wicket intends to enforce. If the code falls short of it,
-that is a vulnerability and we want to hear about it. If you think the model itself is
-wrong, that is just as useful to report: say so, and we discuss the model instead of a
-single code path. Findings that are real but not vulnerabilities, such as hardening
-suggestions, are welcome as public issues or pull requests.</p>
-
-<p>— The Apache Wicket PMC</p>]]></content><author><name></name></author><category term="2026" /><summary type="html"><![CDATA[Wicket now documents how to report a vulnerability, what is in scope, and which inputs the framework trusts, in a SECURITY.md on every supported branch.]]></summary></entry></feed>
+<p>— The Apache Wicket PMC</p>]]></content><author><name></name></author><category term="2026" /><summary type="html"><![CDATA[Starting with Apache Wicket 11.0, due in the first week of October 2026, Wicket moves to time-based releases: a new major release every three months, and an LTS release once a year. We will do one more release of the 8.x and 9.x branches and then stop supporting those versions entirely, and with them the javax.servlet API. Wicket 10 is our current LTS and remains supported until the release of Wicket 14, expected in the first week of July 2027. Nothing changes before 11.0 is out. Until then, 10.x, 9.x and 8.x are supported as they are today.]]></summary></entry></feed>
