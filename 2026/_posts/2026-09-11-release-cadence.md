@@ -1,6 +1,7 @@
 ---
 layout: post
 title: A new release cadence for Apache Wicket
+featured: false
 ---
 
 Starting with Apache Wicket 11.0, due in the first week of October 2026, Wicket moves to
