@@ -168,6 +168,14 @@ nav.mainmenu.is-home .nav-sections { margin-left: 0; }
         radial-gradient(ellipse 76% 128% at 0% 62%, rgba(var(--veil), .9) 0, rgba(var(--veil), .85) 58%, rgba(var(--veil), 0) 100%);
 }
 
+// Snow over the photograph of an occasion with `snow: true` (javascript/snow.js): the same box as
+// the photo, in front of the text so it can settle on the mark, buttons and panels.
+.snow {
+    position: absolute; z-index: 2; left: 0; right: 0; top: calc(-1 * var(--mast-h)); bottom: 0;
+    overflow: hidden; pointer-events: none;
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+}
+
 // The credit and, in review builds, the season selector: small chips in the photo's corner.
 .photo-meta {
     position: absolute; right: var(--pad); bottom: 10px; z-index: 1;
