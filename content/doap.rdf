@@ -24,6 +24,13 @@
 		<category rdf:resource="https://projects.apache.org/category/web-framework"/>
 		<release>
 			<Version>
+				<name>Apache Wicket 11.1.0</name>
+				<created>2026-12-14</created>
+				<revision>11.1.0</revision>
+			</Version>
+		</release>
+		<release>
+			<Version>
 				<name>Apache Wicket 11.0.0</name>
 				<created>2026-11-01</created>
 				<revision>11.0.0</revision>

@@ -3,13 +3,157 @@
     <title>Apache Wicket</title>
     <link href="http://wicket.apache.org/atom.xml" rel="self"/>
     <link href="http://wicket.apache.org/"/>
-    <updated>2026-12-14T20:39:33+00:00</updated>
+    <updated>2026-12-14T20:54:12+00:00</updated>
     <id>http://wicket.apache.org/</id>
     <author>
         <name>Apache Wicket</name>
         <email>dev@wicket.apache.org</email>
     </author>
  
+
+    <entry>
+        <title>Apache Wicket 11.1.0 released</title>
+        <link href="http://wicket.apache.org/news/2026/12/14/wicket-11.1.0-released.html"/>
+        <updated>2026-12-14T20:00:00+00:00</updated>
+        <id>http://wicket.apache.org/news/2026/12/14/wicket-11.1.0-released</id>
+        <content type="html">&lt;p&gt;The Apache Wicket PMC is proud to announce Apache Wicket 11.1.0!&lt;/p&gt;
+
+&lt;p&gt;Apache Wicket is an open source Java component oriented web application framework that
+powers thousands of web applications and web sites for governments, stores, universities,
+cities, banks, email providers, and more. You can find more about Apache Wicket at
+https://wicket.apache.org&lt;/p&gt;
+
+&lt;p&gt;This release marks another minor release of Wicket 11. We use semantic versioning for the
+development of Wicket, and as such no API breaks are present in this release compared to
+11.0.0.&lt;/p&gt;
+
+&lt;!--more--&gt;
+
+&lt;h2 id=&quot;new-and-noteworthy&quot;&gt;New and noteworthy&lt;/h2&gt;
+
+&lt;h3 id=&quot;ajax-topics-for-queued-and-dropped-calls&quot;&gt;Ajax topics for queued and dropped calls&lt;/h3&gt;
+
+&lt;p&gt;An Ajax call that has to wait in the queue of a busy channel now publishes
+&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/ajax/call/queued&lt;/code&gt;, and a call that will never run publishes &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/ajax/call/dropped&lt;/code&gt; with the
+reason: &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;drop&lt;/code&gt; when a later call replaces it in the queue, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;active&lt;/code&gt; when an active channel
+ignores it, and &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;throttle&lt;/code&gt; when a later call replaces it in the throttler. Every call that
+publishes &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/ajax/call/init&lt;/code&gt; or &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/ajax/call/queued&lt;/code&gt; now ends with exactly one
+&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/ajax/call/done&lt;/code&gt; or &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;/ajax/call/dropped&lt;/code&gt;, so a busy indicator or a guard against double
+submits can follow every call without wrapping Wicket’s internals. &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;IAjaxCallListener&lt;/code&gt; and
+&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;AjaxCallListener&lt;/code&gt; have matching handlers, &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;getQueuedHandler()&lt;/code&gt;/&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;onQueued()&lt;/code&gt; and
+&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;getDroppedHandler()&lt;/code&gt;/&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;onDropped()&lt;/code&gt;. Both Ajax engines, with and without jQuery, behave the
+same (GH-1942).&lt;/p&gt;
+
+&lt;h3 id=&quot;fixes&quot;&gt;Fixes&lt;/h3&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;In development mode the CSP &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;report-uri&lt;/code&gt; is no longer cleared, so violations of the
+Content Security Policy are reported back to the application again (GH-1660)&lt;/li&gt;
+  &lt;li&gt;The exemptions of the Cross-Origin Opener and Embedder Policy listeners are matched
+against the request path instead of the context path, so an exempted page is exempt
+(GH-1661)&lt;/li&gt;
+  &lt;li&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;PopupCloseLink&lt;/code&gt; closes its popup under Wicket’s strict Content Security Policy
+(GH-2090)&lt;/li&gt;
+  &lt;li&gt;Under a &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;PageVeilBehavior&lt;/code&gt; or &lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;LocalVeilBehavior&lt;/code&gt;, Enter or Space pressed again on a
+focused button no longer sends a second request (GH-1943), and a click on a button right
+after typing in a field that updates on change is no longer lost (GH-1944)&lt;/li&gt;
+  &lt;li&gt;A native WebSocket connection to a page that has expired, after a restart or an eviction
+from the page store, is closed with code 1008 and the reason “Page expired” instead of
+staying open without ever receiving a message (GH-1899)&lt;/li&gt;
+  &lt;li&gt;&lt;code class=&quot;language-plaintext highlighter-rouge&quot;&gt;ThumbnailImageResource&lt;/code&gt; consults the authorization strategy for the original image on
+every request and answers 403 when access is refused. It caches the scaled image by the
+content of the original instead of once per resource instance (GH-2087)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h3 id=&quot;released-through-apache-trusted-releases&quot;&gt;Released through Apache Trusted Releases&lt;/h3&gt;
+
+&lt;p&gt;Wicket 11.1.0 is the first Wicket release made through Apache Trusted Releases (ATR): the
+release candidate was checked and voted on in ATR, which also distributes the files to
+downloads.apache.org. The downloads are in the same place as before (GH-2041).&lt;/p&gt;
+
+&lt;h2 id=&quot;using-this-release&quot;&gt;Using this release&lt;/h2&gt;
+
+&lt;p&gt;With Apache Maven, update your dependency, and every other Wicket module you use, to the
+same version:&lt;/p&gt;
+
+&lt;figure class=&quot;highlight&quot;&gt;&lt;pre&gt;&lt;code class=&quot;language-xml&quot; data-lang=&quot;xml&quot;&gt;&lt;span class=&quot;nt&quot;&gt;&amp;lt;dependency&amp;gt;&lt;/span&gt;
+    &lt;span class=&quot;nt&quot;&gt;&amp;lt;groupId&amp;gt;&lt;/span&gt;org.apache.wicket&lt;span class=&quot;nt&quot;&gt;&amp;lt;/groupId&amp;gt;&lt;/span&gt;
+    &lt;span class=&quot;nt&quot;&gt;&amp;lt;artifactId&amp;gt;&lt;/span&gt;wicket-core&lt;span class=&quot;nt&quot;&gt;&amp;lt;/artifactId&amp;gt;&lt;/span&gt;
+    &lt;span class=&quot;nt&quot;&gt;&amp;lt;version&amp;gt;&lt;/span&gt;11.1.0&lt;span class=&quot;nt&quot;&gt;&amp;lt;/version&amp;gt;&lt;/span&gt;
+&lt;span class=&quot;nt&quot;&gt;&amp;lt;/dependency&amp;gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
+
+&lt;p&gt;Or download the source and the binaries from the
+&lt;a href=&quot;/versions/wicket-11.x/#manually&quot;&gt;Wicket 11 page&lt;/a&gt;.&lt;/p&gt;
+
+&lt;h2 id=&quot;upgrading-from-earlier-versions&quot;&gt;Upgrading from earlier versions&lt;/h2&gt;
+
+&lt;p&gt;If you upgrade from 11.y.z this release is a drop-in replacement. If you come from a version
+prior to 11.0.0, please read the
+&lt;a href=&quot;/news/2026/11/01/wicket-11.0.0-released.html#upgrading-from-wicket-10&quot;&gt;upgrade notes in the 11.0.0 announcement&lt;/a&gt;
+and our &lt;a href=&quot;https://s.apache.org/wicket11migrate&quot;&gt;Wicket 11 migration guide&lt;/a&gt;.&lt;/p&gt;
+
+&lt;p&gt;Have fun!&lt;/p&gt;
+
+&lt;p&gt;— The Wicket team&lt;/p&gt;
+
+&lt;p&gt;========================================================================&lt;/p&gt;
+
+&lt;h3 id=&quot;this-release&quot;&gt;This Release&lt;/h3&gt;
+
+&lt;h4 id=&quot;changelog-for-1110&quot;&gt;CHANGELOG for 11.1.0:&lt;/h4&gt;
+
+&lt;h5 id=&quot;bug&quot;&gt;Bug&lt;/h5&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;[GH-1660] - The CSP report-uri is lost in development mode because strict() clears it&lt;/li&gt;
+  &lt;li&gt;[GH-1661] - COOP and COEP exemptions compare with the context path, so page exemptions never match&lt;/li&gt;
+  &lt;li&gt;[GH-1678] - Quickstart archetype: give slf4j-simple test scope&lt;/li&gt;
+  &lt;li&gt;[GH-1690] - Quickstart: mvn jetty:run has no SLF4J back end after slf4j-simple moved to test scope&lt;/li&gt;
+  &lt;li&gt;[GH-1723] - LICENSE does not cover the bundled jQuery, jQuery UI, QUnit and Mockjax&lt;/li&gt;
+  &lt;li&gt;[GH-1724] - mvn verify installs Wicket artifacts into the user’s local Maven repository&lt;/li&gt;
+  &lt;li&gt;[GH-1752] - MigrateToWicket10 does not move wicket-metrics to the experimental.wicket10 groupId&lt;/li&gt;
+  &lt;li&gt;[GH-1755] - MigrateToWicket10 on master does not move wicket-metrics to the experimental.wicket10 groupId&lt;/li&gt;
+  &lt;li&gt;[GH-1757] - The generated promote script fails to release the staging repository on JDK 17 and later&lt;/li&gt;
+  &lt;li&gt;[GH-1832] - A second build without clean fails in resources-optimizer-maven-plugin because minified files are minified again&lt;/li&gt;
+  &lt;li&gt;[GH-1840] - User guide on wicket-11.x still says Wicket 10.x&lt;/li&gt;
+  &lt;li&gt;[GH-1866] - PageParameters.hashCode is inconsistent with equals for named parameters in a different order&lt;/li&gt;
+  &lt;li&gt;[GH-1884] - EmailTextField renders a pattern attribute that browsers reject as an invalid regular expression&lt;/li&gt;
+  &lt;li&gt;[GH-1886] - A reversed PatternValidator renders a pattern attribute that rejects the input the validator accepts&lt;/li&gt;
+  &lt;li&gt;[GH-1891] - Fix dark-mode table headers and phone-width overflow in the reference guide’s CSS&lt;/li&gt;
+  &lt;li&gt;[GH-1899] - Native WebSocket connection remains open when its target page has expired&lt;/li&gt;
+  &lt;li&gt;[GH-1943] - PageVeilBehavior: Enter or Space pressed twice on a focused button sends two requests&lt;/li&gt;
+  &lt;li&gt;[GH-1944] - PageVeilBehavior: a click on a button that leaves a field updating on change is lost&lt;/li&gt;
+  &lt;li&gt;[GH-1947] - Stop the autocomplete from accumulating request parameters while typing&lt;/li&gt;
+  &lt;li&gt;[GH-1962] - wicket-ajax-jquery.js binds a deprecated “unload” listener on window&lt;/li&gt;
+  &lt;li&gt;[GH-2020] - Page template is broken for wicket-11&lt;/li&gt;
+  &lt;li&gt;[GH-2026] - wicket-core does not export org.apache.wicket.markup.html.form.upload.resource&lt;/li&gt;
+  &lt;li&gt;[GH-2090] - PopupCloseLink leaves a script-opened popup open under strict CSP&lt;/li&gt;
+  &lt;li&gt;[GH-2093] - Palette writes the option id unescaped when escapeModelStrings is false&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h5 id=&quot;new-feature&quot;&gt;New Feature&lt;/h5&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;[GH-1942] - Ajax: publish a topic when a call waits in its channel’s queue, and when a call is dropped without being sent&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h5 id=&quot;task&quot;&gt;Task&lt;/h5&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;[GH-1720] - Stage release candidates in apache/wicket without the rel/ tag, then protect rel/ tags&lt;/li&gt;
+  &lt;li&gt;[GH-1844] - Style the reference guide like wicket.apache.org and restore syntax highlighting&lt;/li&gt;
+  &lt;li&gt;[GH-1846] - Evaluate font licenses across Wicket repositories&lt;/li&gt;
+  &lt;li&gt;[GH-1932] - Style the wicket-11.x reference guide like wicket.apache.org&lt;/li&gt;
+  &lt;li&gt;[GH-2041] - Release Wicket through Apache Trusted Releases (ATR)&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h5 id=&quot;other&quot;&gt;Other&lt;/h5&gt;
+
+&lt;ul&gt;
+  &lt;li&gt;[GH-2087] - ThumbnailImageResource skips IAuthorizationStrategy on wrapped resource and shares per-instance cache across requests&lt;/li&gt;
+&lt;/ul&gt;
+</content>
+    </entry>
 
     <entry>
         <title>The Apache Wicket release calendar for 2027</title>
@@ -1104,87 +1248,6 @@ migration guide found at&lt;/p&gt;
   &lt;li&gt;[WICKET-7192] - restrict SourcesPage to resources of the page’s own package&lt;/li&gt;
   &lt;li&gt;[WICKET-7195] - Add tag type=”search” to those supported by  TextField&lt;/li&gt;
 &lt;/ul&gt;
-
-&lt;h5 id=&quot;task&quot;&gt;Task&lt;/h5&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;[WICKET-7193] - Deprecate and remove IAuthenticationStrategy&lt;/li&gt;
-&lt;/ul&gt;
-
-</content>
-    </entry>
-
-    <entry>
-        <title>Apache Wicket 9.24.0 released</title>
-        <link href="http://wicket.apache.org/news/2026/08/30/wicket-9.24.0-released.html"/>
-        <updated>2026-08-30T09:00:00+00:00</updated>
-        <id>http://wicket.apache.org/news/2026/08/30/wicket-9.24.0-released</id>
-        <content type="html">&lt;p&gt;The Apache Wicket PMC is proud to announce Apache Wicket 9.24.0!&lt;/p&gt;
-
-&lt;p&gt;Apache Wicket is an open source Java component oriented web application
-framework that powers thousands of web applications and web sites for
-governments, stores, universities, cities, banks, email providers, and
-more. You can find more about Apache Wicket at https://wicket.apache.org&lt;/p&gt;
-
-&lt;p&gt;This release marks another minor release of Wicket 9. We
-use semantic versioning for the development of Wicket, and as such no
-API breaks are present in this release compared to 9.0.0.&lt;/p&gt;
-
-&lt;h2 id=&quot;new-and-noteworthy&quot;&gt;New and noteworthy&lt;/h2&gt;
-
-&lt;p&gt;This release fixes the following CVE:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;CVE-2026-70449 Path traversal in resource style/variation/locale&lt;/li&gt;
-  &lt;li&gt;CVE-2026-71257 Configured file upload limits are not enforced when the multipart request has already been parsed&lt;/li&gt;
-  &lt;li&gt;CVE-2026-71378 Cross-Site Request Forgery (CSRF) protection bypass in ResourceIsolationRequestCycleListener&lt;/li&gt;
-  &lt;li&gt;CVE-2026-75802 XSS in AjaxEditableLabel and its subclasses via IChoiceRenderer and defaultNullLabel&lt;/li&gt;
-  &lt;li&gt;CVE-2026-76982 XSS in Button via its model object&lt;/li&gt;
-  &lt;li&gt;CVE-2026-76983 XSS in AutoLabelTextResolver via FormComponent.setLabel&lt;/li&gt;
-  &lt;li&gt;CVE-2026-76984 XSS in MetaDataHeaderItem via addTagAttribute&lt;/li&gt;
-  &lt;li&gt;CVE-2026-76985 XSS in Palette via getAdditionalAttributes&lt;/li&gt;
-  &lt;li&gt;CVE-2026-76986 XSS in AbstractSingleSelectChoice via getNullValidDisplayValue&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h2 id=&quot;using-this-release&quot;&gt;Using this release&lt;/h2&gt;
-
-&lt;p&gt;With Apache Maven update your dependency to (and don’t forget to
-update any other dependencies on Wicket projects to the same version):&lt;/p&gt;
-
-&lt;figure class=&quot;highlight&quot;&gt;&lt;pre&gt;&lt;code class=&quot;language-xml&quot; data-lang=&quot;xml&quot;&gt;&lt;span class=&quot;nt&quot;&gt;&amp;lt;dependency&amp;gt;&lt;/span&gt;
-    &lt;span class=&quot;nt&quot;&gt;&amp;lt;groupId&amp;gt;&lt;/span&gt;org.apache.wicket&lt;span class=&quot;nt&quot;&gt;&amp;lt;/groupId&amp;gt;&lt;/span&gt;
-    &lt;span class=&quot;nt&quot;&gt;&amp;lt;artifactId&amp;gt;&lt;/span&gt;wicket-core&lt;span class=&quot;nt&quot;&gt;&amp;lt;/artifactId&amp;gt;&lt;/span&gt;
-    &lt;span class=&quot;nt&quot;&gt;&amp;lt;version&amp;gt;&lt;/span&gt;9.24.0&lt;span class=&quot;nt&quot;&gt;&amp;lt;/version&amp;gt;&lt;/span&gt;
-&lt;span class=&quot;nt&quot;&gt;&amp;lt;/dependency&amp;gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/figure&gt;
-
-&lt;p&gt;Or download and build the distribution yourself, or use our
-convenience binary package you can find here:&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;Download: http://wicket.apache.org/start/wicket-9.x.html#manually&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;!--more--&gt;
-
-&lt;h2 id=&quot;upgrading-from-earlier-versions&quot;&gt;Upgrading from earlier versions&lt;/h2&gt;
-
-&lt;p&gt;If you upgrade from 9.y.z this release is a drop in replacement. If
-you come from a version prior to 9.0.0, please read our Wicket 9
-migration guide found at&lt;/p&gt;
-
-&lt;ul&gt;
-  &lt;li&gt;http://s.apache.org/wicket9migrate&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;p&gt;Have fun!&lt;/p&gt;
-
-&lt;p&gt;— The Wicket team&lt;/p&gt;
-
-&lt;p&gt;========================================================================&lt;/p&gt;
-
-&lt;h3 id=&quot;this-release&quot;&gt;This Release&lt;/h3&gt;
-
-&lt;h4 id=&quot;changelog-for-9240&quot;&gt;CHANGELOG for 9.24.0:&lt;/h4&gt;
 
 &lt;h5 id=&quot;task&quot;&gt;Task&lt;/h5&gt;
 

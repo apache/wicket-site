@@ -5,8 +5,8 @@
 		<archetype>
 			<groupId>org.apache.wicket</groupId>
 			<artifactId>wicket-archetype-quickstart</artifactId>
-			<version>11.1.0-SNAPSHOT</version>
-			<description>Wicket 11.1.0-SNAPSHOT Quickstart</description>
+			<version>11.2.0-SNAPSHOT</version>
+			<description>Wicket 11.2.0-SNAPSHOT Quickstart</description>
 		</archetype>
 
 		<archetype>
@@ -19,8 +19,8 @@
 		<archetype>
 			<groupId>org.apache.wicket</groupId>
 			<artifactId>wicket-archetype-quickstart</artifactId>
-			<version>11.0.0</version>
-			<description>Wicket 11.0.0 Quickstart</description>
+			<version>11.1.0</version>
+			<description>Wicket 11.1.0 Quickstart</description>
 		</archetype>
 
 		<archetype>
