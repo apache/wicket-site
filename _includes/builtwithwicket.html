@@ -30,7 +30,7 @@
                 if (image.charAt(0) === '/' && image.indexOf(base + '/') !== 0) image = base + image;
                 $('.builtwithwicket-slider').append(
                     $('<div class="builtwithwicket-post">').append(
-                        $('<img class="builtwithwicket-screenshot">').attr({ 'data-lazy': image, alt: 'Screenshot of ' + name }),
+                        $('<img class="builtwithwicket-screenshot">').attr({ loading: 'lazy', src: image, alt: 'Screenshot of ' + name }),
                         $('<p class="builtwithwicket-caption">').text(caption.length > 150 ? caption.substring(0, 150) + '…' : caption),
                         $('<a rel="nofollow">').attr('href', post['url']).text('More').append(
                             $('<span class="visually-hidden">').text(' about ' + name))));
@@ -41,10 +41,6 @@
                 $('.builtwithwicket-slider').addClass('is-strip')
                     .attr({ role: 'region', tabindex: 0, 'aria-label': 'Built with Wicket projects, swipe for more' })
                     .after('<p class="bww-count">' + posts.length + ' projects, swipe for more</p>');
-                $('.builtwithwicket-screenshot').each(function () {
-                    this.loading = 'lazy';
-                    this.src = this.getAttribute('data-lazy');
-                });
                 return;
             }
 
@@ -55,6 +51,7 @@
                     $(this).find('a').attr('tabindex', hidden ? -1 : null);
                 });
             });
+            // The images load lazily by themselves: slick's lazyLoad skips a slide on an incomplete last page.
             // No autoplay: a moving carousel cannot be paused by every visitor.
             $('.builtwithwicket-slider').slick({
                 arrows: true,
@@ -63,7 +60,6 @@
                 draggable: true,
                 infinite: true,
                 initialSlide: randomIntFromInterval(0, posts.length - 1),
-                lazyLoad: 'ondemand',
                 responsive: [    {
                         breakpoint: 960,
                         settings: {
