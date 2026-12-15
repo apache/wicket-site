@@ -30,7 +30,7 @@ The first paragraph is the summary on the blog. To end the summary earlier, put 
 
 ## Name it so the site recognizes it
 
-The blog features articles, major releases and security advisories as panels, and lists other releases as dated rows. It tells them apart by the filename:
+The blog features articles, major releases and security advisories as panels, and lists the newest posts of every kind as dated rows. It tells them apart by the filename:
 
 | Filename contains | Kind | Shown as |
 |---|---|---|

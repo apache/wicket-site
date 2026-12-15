@@ -298,7 +298,7 @@ One element in two uses: behind the homepage hero and behind every page title. T
 On a translucent paper panel under a 1px orange top rule in the hero: the Current and the LTS line as their version in bold serif figures with their tag and "supported until …", a line with a `brief` in `_data/highlights.yml` with that one sentence of what is new under it in ink, then the lines that reached end of life with "How to upgrade" (to the upgrade paths), then "Release lines and support" (to /versions/). No scheduled releases. The full release lines live on /versions/ as a ruled table grouped under small-caps headings: Supported, Scheduled, End of life.
 
 ### Blog Lists
-Featured posts on /news/ are columns under an ink rule: the date in small capitals, the serif title, a line of summary. On the homepage the same posts are rows: date left, title and summary right. Release announcements and archives are dated rows with hairlines.
+Featured posts on /news/ are columns under an ink rule: the date in small capitals, the serif title, a line of summary. On the homepage the same posts are rows: date left, title and summary right. Recent items and archives are dated rows with hairlines.
 
 ### Built with Wicket
 Screenshots from the Built with Wicket feed as low sheets on the tint, three at a time in a carousel without autoplay; the arrows are paper squares with a drawn `ribbon-deep` chevron and the dots are beads. On phones it is a swipeable strip.

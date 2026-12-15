@@ -4,22 +4,18 @@ title: Blog
 summary: Releases, security advisories and articles from the Apache Wicket project.
 ---
 {% comment %}
-  Articles, major releases and security advisories as panels, then the release
-  announcements as dated rows, then the archive by year.
+  Articles, major releases and security advisories as panels, then the newest posts of
+  every kind as dated rows, then the archive by year.
 {% endcomment %}
 <h2 class="visually-hidden">Featured posts</h2>
 {% include post-list.html posts=site.posts featured=6 rows=0 days=400 %}
 
-## Releases {#releases}
+## Recent items {#recent}
 
-Every release announcement lists what changed and where to download it. The page of each [release line]({{ site.baseurl }}/versions/) has the current version and its Maven coordinates.
+{% include post-list.html posts=site.posts featured=0 rows=12 %}
 
-{% assign releases = '' | split: '' %}
-{% for post in site.posts %}{% include post-kind.html post=post %}{% if post_kind == 'release' or post_kind == 'major' %}{% assign releases = releases | push: post %}{% endif %}{% if releases.size >= 12 %}{% break %}{% endif %}{% endfor %}
-{% include post-list.html posts=releases featured=0 %}
-
-{% assign older = releases | last %}{% assign older_year = older.date | date: "%Y" %}{% assign older_month = older.date | date: "%m" %}
-<p class="hub-more"><a href="{{ site.baseurl }}/news/{{ older_year }}/#{{ older_month }}">Older releases in the {{ older_year }} archive</a></p>
+{% comment %} The first post that is not in the list. {% endcomment %}{% assign older = site.posts[12] %}{% assign older_year = older.date | date: "%Y" %}{% assign older_month = older.date | date: "%m" %}
+<p class="hub-more"><a href="{{ site.baseurl }}/news/{{ older_year }}/#{{ older_month }}">Older posts in the {{ older_year }} archive</a></p>
 
 ## Archive {#archive}
 
